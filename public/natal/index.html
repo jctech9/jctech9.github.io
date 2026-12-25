@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d332b" />
-    <meta name="description" content="Uma mensagem de Natal de Jones Cabral para você." />
-    <meta property="og:title" content="Uma surpresa de Natal • Jones Cabral" />
+    <meta name="description" content="Uma mensagem de Natal de Jones para você." />
+    <meta property="og:title" content="Uma surpresa de Natal • Jones" />
     <meta property="og:description" content="Toque na estrela e receba uma mensagem especial." />
-    <title>Feliz Natal | Jones Cabral</title>
+    <title>Feliz Natal | Jones</title>
     <style>
       :root {
         color-scheme: dark;
@@ -30,6 +30,176 @@
           radial-gradient(ellipse at 50% 35%, #23604c 0%, transparent 65%),
           linear-gradient(155deg, #0b2925, #061713 90%);
         overflow-x: hidden;
+      }
+
+      .sky-glow {
+        position: fixed;
+        inset: -25%;
+        pointer-events: none;
+        background: conic-gradient(
+          from 15deg at 50% 50%,
+          transparent,
+          #b8ead51a,
+          transparent 30%,
+          #eac68118,
+          transparent 67%,
+          #b8ead515,
+          transparent
+        );
+        animation: aurora 16s linear infinite;
+      }
+
+      @keyframes aurora {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .magic {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+        overflow: hidden;
+      }
+
+      .spark {
+        position: absolute;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: var(--color);
+        box-shadow: 0 0 12px var(--color);
+        animation: burst 1.4s cubic-bezier(0.1, 0.65, 0.3, 1) forwards;
+      }
+
+      @keyframes burst {
+        0% {
+          transform: translate(-50%, -50%) scale(0.3);
+          opacity: 0;
+        }
+        12% {
+          opacity: 1;
+        }
+        75% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.15);
+          opacity: 0;
+        }
+      }
+
+      .shooting-star {
+        position: absolute;
+        top: 3%;
+        left: 75%;
+        width: 100px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #ffe6a5);
+        opacity: 0;
+        animation: shooting 8s ease-in-out infinite;
+      }
+
+      @keyframes shooting {
+        0%,
+        66%,
+        100% {
+          opacity: 0;
+          transform: translate(0, 0) rotate(135deg);
+        }
+        70% {
+          opacity: 1;
+        }
+        79% {
+          opacity: 0;
+          transform: translate(-45vw, 45vh) rotate(135deg);
+        }
+      }
+
+      .opened {
+        animation: cardReveal 0.8s ease-out both;
+      }
+
+      @keyframes cardReveal {
+        0% {
+          box-shadow: 0 0 0 #edc98500;
+        }
+        45% {
+          box-shadow:
+            0 0 75px #edc98570,
+            0 18px 65px #020c0990;
+        }
+        100% {
+          box-shadow:
+            0 0 25px #edc98528,
+            0 18px 65px #020c0990;
+        }
+      }
+
+      .opened .message,
+      .opened .share {
+        animation: messageReveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      .opened .share {
+        animation-delay: 0.2s;
+      }
+
+      @keyframes messageReveal {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.97);
+          filter: blur(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: none;
+        }
+      }
+
+      .opened .lights > g:first-child circle {
+        animation: twinkle 1.8s ease-in-out infinite alternate;
+        filter: drop-shadow(0 0 8px #fff3bb);
+      }
+
+      .opened .lights > g:first-child circle:nth-child(2n) {
+        animation-delay: -0.8s;
+      }
+      .opened .lights > g:first-child circle:nth-child(3n) {
+        animation-delay: -1.3s;
+      }
+
+      @keyframes twinkle {
+        from {
+          opacity: 0.45;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      h1 {
+        background: linear-gradient(
+          110deg,
+          #b9803c,
+          #fff0b9 38%,
+          #fff9e3 50%,
+          #d2a14f 65%,
+          #fff0b9
+        );
+        background-size: 240% auto;
+        color: #fff4db;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: titleShine 5s linear infinite;
+      }
+
+      @keyframes titleShine {
+        to {
+          background-position: 240% center;
+        }
       }
 
       .snow {
@@ -266,7 +436,9 @@
     </style>
   </head>
   <body>
-    <div class="snow" aria-hidden="true"></div>
+    <div class="sky-glow" aria-hidden="true"></div>
+    <div class="snow" aria-hidden="true"><i class="shooting-star"></i></div>
+    <div class="magic" aria-hidden="true"></div>
     <main id="card">
       <p class="eyebrow">Uma surpresa especial para você</p>
       <h1>Feliz Natal!</h1>
@@ -369,7 +541,7 @@
         </p>
       </section>
       <p class="from">Com carinho,</p>
-      <p class="signature">Jones Cabral</p>
+      <p class="signature">Jones</p>
       <div class="share" id="share" hidden>
         <a id="whatsapp" target="_blank" rel="noopener noreferrer">Compartilhar no WhatsApp</a>
         <button id="copy" type="button">Copiar link</button>
@@ -387,9 +559,42 @@
       const whatsapp = document.querySelector('#whatsapp')
       whatsapp.href =
         'https://wa.me/?text=' +
-        encodeURIComponent('🎄 Uma mensagem de Natal de Jones Cabral para você! ' + url)
+        encodeURIComponent('🎄 Uma mensagem de Natal de Jones para você! ' + url)
+
+      const fireworks = document.querySelector('.magic')
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      let revealed = false
+
+      function burst(x, y, count = 32) {
+        const colors = ['#ffe9ab', '#edc985', '#fffaf0', '#7fe6aa', '#df7062']
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement('i')
+          const angle = (i / count) * Math.PI * 2 + Math.random() * 0.16
+          const distance = 45 + Math.random() * Math.min(180, window.innerWidth * 0.35)
+          particle.className = 'spark'
+          particle.style.left = x + 'px'
+          particle.style.top = y + 'px'
+          particle.style.setProperty('--size', 2 + Math.random() * 5 + 'px')
+          particle.style.setProperty('--color', colors[i % colors.length])
+          particle.style.setProperty('--dx', Math.cos(angle) * distance + 'px')
+          particle.style.setProperty('--dy', Math.sin(angle) * distance + 'px')
+          fireworks.append(particle)
+          setTimeout(() => particle.remove(), 1550)
+        }
+      }
+
+      function celebrate() {
+        const rect = star.getBoundingClientRect()
+        burst(rect.x + rect.width / 2, rect.y + rect.height / 2, 52)
+        setTimeout(() => burst(window.innerWidth * 0.22, window.innerHeight * 0.27), 360)
+        setTimeout(() => burst(window.innerWidth * 0.78, window.innerHeight * 0.34), 730)
+        setTimeout(() => burst(window.innerWidth * 0.5, window.innerHeight * 0.16, 40), 1080)
+      }
 
       star.addEventListener('click', () => {
+        if (!reduced) celebrate()
+        if (revealed) return
+        revealed = true
         card.classList.add('opened')
         message.hidden = false
         prompt.hidden = true
@@ -409,7 +614,7 @@
 
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const snow = document.querySelector('.snow')
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < 68; i++) {
           const flake = document.createElement('i')
           flake.className = 'flake'
           const size = 2 + Math.random() * 3
