@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d332b" />
+    <meta name="description" content="Uma mensagem de Natal de Jones Cabral para você." />
+    <meta property="og:title" content="Uma surpresa de Natal • Jones Cabral" />
+    <meta property="og:description" content="Toque na estrela e receba uma mensagem especial." />
+    <title>Feliz Natal | Jones Cabral</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Georgia, 'Times New Roman', serif;
+        --gold: #edc985;
+        --cream: #fff4db;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        color: var(--cream);
+        background:
+          radial-gradient(ellipse at 50% 35%, #23604c 0%, transparent 65%),
+          linear-gradient(155deg, #0b2925, #061713 90%);
+        overflow-x: hidden;
+      }
+
+      .snow {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .flake {
+        position: absolute;
+        top: -8px;
+        border-radius: 50%;
+        background: #fff9e6;
+        animation: fall linear infinite;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translate(24px, 110vh);
+        }
+      }
+
+      main {
+        width: min(100% - 32px, 460px);
+        margin: 18px auto;
+        padding: 24px 20px 20px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        border: 1px solid #eac68166;
+        border-radius: 26px;
+        background: #0b2925bf;
+        box-shadow: 0 18px 65px #020c0990;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--gold);
+        font:
+          600 10px/1.5 system-ui,
+          sans-serif;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        font-weight: 400;
+        font-size: clamp(40px, 10vw, 58px);
+        line-height: 1;
+        letter-spacing: -0.045em;
+        margin: 7px 0 9px;
+      }
+
+      .ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        color: var(--gold);
+      }
+
+      .ornament::before,
+      .ornament::after {
+        content: '';
+        height: 1px;
+        width: 55px;
+        background: linear-gradient(90deg, transparent, var(--gold));
+      }
+
+      .ornament::after {
+        transform: rotate(180deg);
+      }
+
+      .tree {
+        position: relative;
+        width: min(252px, 72vw);
+        margin: 7px auto 0;
+      }
+
+      .tree svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      .star-button {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+        border: 0;
+        background: transparent;
+        width: 68px;
+        height: 68px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 50%;
+        color: var(--gold);
+        filter: drop-shadow(0 0 14px #ffd46a);
+        animation: pulse 1.8s ease-in-out infinite;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .star-button svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .star-button:focus-visible {
+        outline: 2px solid #fff4db;
+        outline-offset: 3px;
+      }
+
+      @keyframes pulse {
+        50% {
+          transform: translateX(-50%) scale(1.14);
+          filter: drop-shadow(0 0 24px #ffe5a7);
+        }
+      }
+
+      .lights {
+        opacity: 0.45;
+        transition: opacity 0.7s;
+      }
+
+      .opened .lights {
+        opacity: 1;
+      }
+
+      .opened .star-button {
+        animation: none;
+      }
+
+      .prompt {
+        font:
+          500 14px/1.5 system-ui,
+          sans-serif;
+        color: #f4d698;
+        margin: 4px 0 17px;
+      }
+
+      .message {
+        margin: 6px auto 0;
+        max-width: 350px;
+      }
+
+      .message p {
+        font-size: 18px;
+        line-height: 1.5;
+        margin: 0 0 16px;
+      }
+
+      .message h2 {
+        font-size: 28px;
+        font-weight: 400;
+        color: var(--gold);
+        margin: 0 0 10px;
+      }
+
+      .signature {
+        margin: 12px 0 0;
+        color: #edc985;
+        font-size: 25px;
+        font-style: italic;
+      }
+
+      .from {
+        margin: 0;
+        font:
+          12px/1.6 system-ui,
+          sans-serif;
+        color: #f5e6c4bd;
+      }
+
+      .share {
+        margin: 19px auto 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .share button,
+      .share a {
+        padding: 11px 15px;
+        border: 1px solid #eac6816f;
+        border-radius: 999px;
+        background: #173c31;
+        color: var(--cream);
+        font:
+          600 12px/1.1 system-ui,
+          sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .share a {
+        color: #172d20;
+        background: var(--gold);
+      }
+
+      .share button:focus-visible,
+      .share a:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 3px;
+      }
+
+      .status {
+        min-height: 18px;
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        color: var(--gold);
+        margin: 6px 0 0;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <main id="card">
+      <p class="eyebrow">Uma surpresa especial para você</p>
+      <h1>Feliz Natal!</h1>
+      <div class="ornament" aria-hidden="true">✦</div>
+      <div class="tree">
+        <svg viewBox="0 0 260 248" aria-hidden="true">
+          <defs>
+            <linearGradient id="green" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#73ab77" />
+              <stop offset=".46" stop-color="#317452" />
+              <stop offset="1" stop-color="#134c3a" />
+            </linearGradient>
+            <linearGradient id="ribbon" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#b17437" />
+              <stop offset=".5" stop-color="#ffe5a4" />
+              <stop offset="1" stop-color="#b17735" />
+            </linearGradient>
+            <radialGradient id="halo">
+              <stop stop-color="#fff2af" stop-opacity=".6" />
+              <stop offset="1" stop-color="#fff2af" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="130" cy="231" rx="103" ry="17" fill="#051911" opacity=".65" />
+          <rect x="118" y="201" width="24" height="28" rx="5" fill="#87552f" />
+          <path
+            d="M130 34 72 116 99 112 48 168 77 164 22 218 Q130 248 238 218 L183 164 212 168 161 112 188 116Z"
+            fill="url(#green)"
+            stroke="#99bd83"
+            stroke-opacity=".4"
+          />
+          <path
+            d="M126 51 Q156 91 95 118 T182 166 T72 213"
+            fill="none"
+            stroke="url(#ribbon)"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+          <g class="lights">
+            <g fill="#ffe8ac">
+              <circle cx="110" cy="91" r="5" />
+              <circle cx="147" cy="117" r="4" />
+              <circle cx="93" cy="146" r="4.5" />
+              <circle cx="156" cy="158" r="5" />
+              <circle cx="70" cy="194" r="4.5" />
+              <circle cx="123" cy="188" r="5" />
+              <circle cx="194" cy="207" r="5" />
+            </g>
+            <g fill="#bd5148" stroke="#f5b999" stroke-width="1">
+              <circle cx="138" cy="80" r="7" />
+              <circle cx="114" cy="129" r="7" />
+              <circle cx="175" cy="142" r="7" />
+              <circle cx="87" cy="179" r="7" />
+              <circle cx="152" cy="205" r="8" />
+            </g>
+            <g fill="url(#halo)">
+              <circle cx="110" cy="91" r="17" />
+              <circle cx="147" cy="117" r="16" />
+              <circle cx="93" cy="146" r="17" />
+              <circle cx="156" cy="158" r="19" />
+              <circle cx="70" cy="194" r="17" />
+              <circle cx="123" cy="188" r="18" />
+              <circle cx="194" cy="207" r="18" />
+            </g>
+          </g>
+          <g aria-hidden="true">
+            <rect x="25" y="214" width="43" height="24" rx="3" fill="#a8453e" />
+            <path d="M46 214v24M25 224h43" stroke="#edc985" stroke-width="4" />
+            <rect x="194" y="219" width="35" height="19" rx="3" fill="#e3b971" />
+            <path d="M211 219v19M194 227h35" stroke="#863f35" stroke-width="3" />
+          </g>
+        </svg>
+        <button
+          class="star-button"
+          id="star"
+          aria-label="Abrir mensagem de Natal"
+          aria-expanded="false"
+          aria-controls="message"
+        >
+          <svg viewBox="0 0 60 60" aria-hidden="true">
+            <path
+              d="m30 2 8.5 18.5 20 2.8-14.6 14.1 3.5 20-17.4-9.6-17.4 9.6 3.5-20L1.5 23.3l20-2.8Z"
+              fill="#edc985"
+              stroke="#fff2b6"
+              stroke-width="1.3"
+            />
+            <path
+              d="m30 8 6.7 15 15 2-11 11 2.7 15-13.4-7.5-13.4 7.5 2.7-15L8.3 25l15-2Z"
+              fill="#fff2b6"
+              opacity=".55"
+            />
+          </svg>
+        </button>
+      </div>
+      <p id="prompt" class="prompt">✨ Toque na estrela para abrir sua mensagem</p>
+      <section class="message" id="message" hidden aria-live="polite">
+        <h2>Que o Natal ilumine seu caminho!</h2>
+        <p>
+          Que a paz encontre morada no seu coração, que o amor esteja presente em sua família e que
+          a esperança renasça a cada novo dia. Que Deus abençoe você e todos que ama!
+        </p>
+      </section>
+      <p class="from">Com carinho,</p>
+      <p class="signature">Jones Cabral</p>
+      <div class="share" id="share" hidden>
+        <a id="whatsapp" target="_blank" rel="noopener noreferrer">Compartilhar no WhatsApp</a>
+        <button id="copy" type="button">Copiar link</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </main>
+    <script>
+      const card = document.querySelector('#card')
+      const star = document.querySelector('#star')
+      const message = document.querySelector('#message')
+      const prompt = document.querySelector('#prompt')
+      const share = document.querySelector('#share')
+      const status = document.querySelector('#status')
+      const url = window.location.href.split(/[?#]/)[0]
+      const whatsapp = document.querySelector('#whatsapp')
+      whatsapp.href =
+        'https://wa.me/?text=' +
+        encodeURIComponent('🎄 Uma mensagem de Natal de Jones Cabral para você! ' + url)
+
+      star.addEventListener('click', () => {
+        card.classList.add('opened')
+        message.hidden = false
+        prompt.hidden = true
+        share.hidden = false
+        star.setAttribute('aria-expanded', 'true')
+        star.setAttribute('aria-label', 'Mensagem de Natal aberta')
+      })
+
+      document.querySelector('#copy').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(url)
+          status.textContent = 'Link copiado!'
+        } catch {
+          status.textContent = 'Copie o endereço na barra do navegador.'
+        }
+      })
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const snow = document.querySelector('.snow')
+        for (let i = 0; i < 40; i++) {
+          const flake = document.createElement('i')
+          flake.className = 'flake'
+          const size = 2 + Math.random() * 3
+          flake.style.width = size + 'px'
+          flake.style.height = size + 'px'
+          flake.style.left = Math.random() * 100 + '%'
+          flake.style.opacity = 0.2 + Math.random() * 0.65
+          flake.style.animationDuration = 9 + Math.random() * 12 + 's'
+          flake.style.animationDelay = -Math.random() * 20 + 's'
+          snow.append(flake)
+        }
+      }
+    </script>
+  </body>
+</html>
